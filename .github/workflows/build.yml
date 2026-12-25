@@ -19,6 +19,7 @@ jobs:
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Nexora AI" com.nexora.ai --web-dir www
+          node -e "const fs=require('fs'),f='capacitor.config.json',c=JSON.parse(fs.readFileSync(f));c.android={adjustMarginsForEdgeToEdge:'force'};fs.writeFileSync(f,JSON.stringify(c))"
           npx cap add android
           npm install -D @capacitor/assets@3
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
